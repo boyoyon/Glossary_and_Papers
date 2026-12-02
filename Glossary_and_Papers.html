@@ -56,13 +56,10 @@
 <h1><center>Glossary and Papers</center></h1>
 
 <h2>更新項目・ピン留め</h2>
+・<a href="#SchrodingerBridge">Schr&ouml;dinger Bridge (シュレーディンガー・ブリッジ)</a><br>
+---<br>
 ・<a href="#WSL">WSL: Weight Space Learning (重み空間学習)</a><br>
 ・<a href="#NumberSense">Number Sense (数覚)</a><br>
----<br>
-・<a href="#SAL">SAL: Self-Assembling Learning (自己組織化学習)</a><br>
-・<a href="#SAM">SAM: Self-Assembling Motif (自己組織化モチーフ)</a><br>
-・<a href="#HeterosynapticPlasticity">Heterosynaptic Plasticity (異シナプス可塑性)</a><br>
-・<a href="#SynapticTaggingHypothesis">Synaptic Tagging Hypothesis (シナプスタグ仮説)</a><br>
 
 <p>
 <a href="#">先頭</a>　<a href="#0-9">0-9</a>　<a href="#A">A</a>　 <a href="#B">B</a>　 <a href="#C">C</a>　 <a href="#D">D</a>　 <a href="#E">E</a>　 <a href="#F">F</a>　 <a href="#G">G</a>　<a href="#H">H</a>　 <a href="#I">I</a>　 <a href="#J">J</a>　 <a href="#K">K</a>　 <a href="#L">L</a>　 <a href="#M">M</a>　 <a href="#N">N</a>　<a href="#O">O</a>　 <a href="#P">P</a>　 <a href="#Q">Q</a>　 <a href="#R">R</a>　 <a href="#S">S</a>　 <a href="#T">T</a>　 <a href="#U">U</a>　<a href="#V">V</a>　 <a href="#W">W</a>　 <a href="#X">X</a>　 <a href="#Y">Y</a>　 <a href="#Z">Z</a>
@@ -7074,6 +7071,49 @@ Neural Scaling Laws とも呼ばれる。<br>
 <center><img src="data/images/InverseDepthScaling.svg"></center>
 <br>(関連項目)<br>
 ・<a href="#Chinchlla">Chinchilla</a> (チンチラ則) ･･･ N(パラメータ数) と D(データ数) の関係則
+</li>
+
+<br>
+
+<li id="SchrodingerBridge">
+<strong>Schr&ouml;dinger Bridge (シュレーディンガー・ブリッジ)</strong><br>
+2つの異なる確率分布の間を「最も自然で効率的な確率過程（ノイズを伴う変化の経路）」でつなぐ数学的フレームワーク。<br>
+<br>
+もともとは1930年代に物理学者エルヴィン・シュレーディンガーが統計力学・量子力学の基礎研究の中で提唱した問題だが、近年では生成AI（特に拡散モデルやフローマッチング）の理論的基盤・発展形として非常に注目されている。
+
+\[
+\begin{array}{|l|l|l|}
+\hline
+
+\text{比較項目} & \text{従来の拡散モデル} & \text{シュレーディンガー・ブリッジ}\\
+\hline
+
+\text{出発点と到着点} & \text{データ分布 \(\leftrightarrow \)⁠} & \text{任意の2つの分布}\\
+\text{} & \text{ 完全なガウスノイズに限定} & \text{例：白黒画像 \(\leftrightarrow \) カラー画像⁠}\\
+&&\text{　を直接つなげる}\\
+\hline
+
+\text{変化の経路} & \text{データを一方的にノイズへ} & \text{両端の分布を固定したまま、}\\
+\text{} & \text{崩壊させ、その逆をたどる} & \text{双方向から最も自然な最適経路を}\\
+\text{} & \text{} & \text{学習する}\\
+\hline
+
+\text{生成の効率性} & \text{ノイズ除去のステップ数が} & \text{最適輸送に基づく滑らかな経路を}\\
+\text{} & \text{多くなりがち} & \text{たどるため、少ないステップで高速}\\
+&&\text{・高品質な生成が可能}\\
+\hline
+
+\end{array}
+\]
+
+● 『Diffusion Schrödinger Bridge with Applications to Score-Based Generative Modeling』 （NeurIPS 2021)<br>
+　それまで高次元データ（画像など）では計算が困難だったシュレーディンガーブリッジ問題を、スコアベース拡散モデルと反復比例フィッティング（IPF）を組み合わせることで初めて深層学習で解けるようにした。
+<br><br>
+● 『 I²SB: Image-to-Image Schrödinger Bridg』 （ICML 2023）<br>
+　 従来の条件付き拡散モデルは、劣化した画像があっても一度「完全なガウスノイズ」から生成を始めていた。I²SBは「劣化した画像（ぼやけた画像や欠損画像）」を出発点、「綺麗な画像」を到着点として直接ブリッジを架けることで、わずか数ステップ〜10ステップ程度で極めて高精度な画像修復（超解像・ノイズ除去・インペインティング）を実現した。
+<br><br>
+● 『 Diffusion Schrödinger Bridge Matching』 （NeurIPS 2023）<br>
+　DSBは学習時に軌跡のシミュレーションを何度も繰り返す必要があり計算コストが高いという弱点があった。DSBMは当時台頭していた「Flow Matching（フローマッチング）」のアイデアを取り入れ、シミュレーション不要（Simulation-free）に近い形で高速・安定に学習できるアルゴリズム（IMF）を確立した。
 </li>
 
 <br>
