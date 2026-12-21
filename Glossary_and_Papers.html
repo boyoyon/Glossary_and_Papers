@@ -56,10 +56,12 @@
 <h1><center>Glossary and Papers</center></h1>
 
 <h2>更新項目・ピン留め</h2>
-・<a href="#SchrodingerBridge">Schr&ouml;dinger Bridge (シュレーディンガー・ブリッジ)</a><br>
+
+・<a href="#INR">INR: Implicit Neural Representation (暗黙的ニューラル表現)</a>
+<br><br>
 ---<br>
-・<a href="#WSL">WSL: Weight Space Learning (重み空間学習)</a><br>
-・<a href="#NumberSense">Number Sense (数覚)</a><br>
+・<a href="#SchrodingerBridge">Schr&ouml;dinger Bridge (シュレーディンガー・ブリッジ)</a>
+<br><br>
 
 <p>
 <a href="#">先頭</a>　<a href="#0-9">0-9</a>　<a href="#A">A</a>　 <a href="#B">B</a>　 <a href="#C">C</a>　 <a href="#D">D</a>　 <a href="#E">E</a>　 <a href="#F">F</a>　 <a href="#G">G</a>　<a href="#H">H</a>　 <a href="#I">I</a>　 <a href="#J">J</a>　 <a href="#K">K</a>　 <a href="#L">L</a>　 <a href="#M">M</a>　 <a href="#N">N</a>　<a href="#O">O</a>　 <a href="#P">P</a>　 <a href="#Q">Q</a>　 <a href="#R">R</a>　 <a href="#S">S</a>　 <a href="#T">T</a>　 <a href="#U">U</a>　<a href="#V">V</a>　 <a href="#W">W</a>　 <a href="#X">X</a>　 <a href="#Y">Y</a>　 <a href="#Z">Z</a>
@@ -3821,6 +3823,66 @@ SNSやネットメディアを通じて人々の意見や行動、意思決定�
 ・<strong><span style="color:magenta;">核となる洞察は、エージェントの感情状態を、Valence-Arousal-Dominance (VAD) 次元を表す連続的な3次元ベクトルとしてモデル化すること</span></strong>です。各会話ターンにおいて、瞬間的な感情信号 ât が感情分析器を使用して対話コンテキストから抽出されますが、このノイズの多い推定値を直接使用する代わりに、それは持続的な感情状態をスムーズに更新する動的システムへの入力として機能します。<br>
 <br>(関連項目)<br>
 ・<a href="#VAD">VAD: Valence-Arousal-Dominance Dimension</a> (VAD次元)
+</li>
+
+<br>
+
+<li id="INR"><strong>INR: Implicit Neural Representation (暗黙的ニューラル表現)</strong><br>
+画像・音声・3D形状などのデータを、ピクセルや点群といった「離散的な値の集まり」ではなく、座標を入力してその場所の値（色や密度など）を出力する「連続的な関数（ニューラルネットワーク）」として表現する手法。<br>
+別名：「ニューラルフィールド（Neural Field）」とも呼ばれる。
+
+\[
+\begin{array}{|l|l|l|}
+\hline
+
+\text{比較項目} & \text{従来の表現（明示的表現）} & \text{INR (Implicit Neural Representation）} \\
+\hline
+
+\text{データの} & \text{ピクセル（2D）、ボクセル・メッシュ} & \text{ニューラルネットワーク（主にMLP：} \\
+\text{持ち方} & \text{・点群（3D）などの配列} & \text{多層パーセプトロン）の重み} \\
+\hline
+
+\text{連続性・} & \text{離散的。拡大すると画質が荒れたり、} & \text{連続的。任意の細かい座標を入力できるため、} \\
+\text{解像度} & \text{ジャギーが出たりする} & \text{無限の解像度でサンプリング可能} \\
+\hline
+
+\text{メモリ効率} & \text{解像度を上げるほどデータ量が} & \text{シーンの広さではなく「複雑さ（ネットワーク} \\
+\text{} & \text{爆発的に増える（特に3Dは3乗で増加）} & \text{の大きさ）」に依存し、高圧縮が可能} \\
+\hline
+
+\text{微分可能性} & \text{離散データのためそのままでは} & \text{ネットワーク自体が連続関数のため微分可能} \\
+\text{} & \text{微分できない} & \text{で、物理シミュレーションや最適化と相性が良い} \\
+\hline
+
+\end{array}
+\]
+
+● 『Compositional Pattern Producing Networks: A Novel Abstraction of Development』 (2007)<br>
+　遺伝的アルゴリズムの文脈で提案された「CPPN」というネットワーク。\((x, y)\) 座標を入力してピクセルの色を出力し、サイン波やガウス関数などを組み合わせて「無限の解像度を持つ画像」を生成しており、現在のINRと全く同じ数学的構造を持っている。
+<br><br>
+● 『DeepSDF: Learning Continuous Signed Distance Functions for Shape Representation』 （CVPR 2019）<br>
+　3D空間の座標から「物体表面までの符号付き距離（SDF）」を出力するネットワークを学習し、3D形状を連続関数として表現した。
+<br><br>
+● 『Implicit Neural Representations with Periodic Activation Functions』 （通称SIREN） (2020)<br>
+　「Implicit Neural Representation（INR）」という名称そのものを定着させ、現代のINR研究の直接的な出発点となった。
+<br><br>
+● 『Fast INR Training by NTK Preconditioning without the NTK』 (2026)<br>
+　　画像（グリッド）ならフーリエ基底、球面パノラマなら球面調和関数というように、<br>
+　　INRが扱う信号の周波数基底はドメインの対称性から事前に分かっている。<br>
+　　そのため、わざわざ重い計算をしてNTKの固有ベクトルを求める必要はなく、<br>
+　　「各周波数帯域における現在の学習速度（レート）」だけをランダム化プローブ<br>
+　　（ヤコビアンベクトル積など）で100ステップに1回程度測定し、2回のFFTで残差を<br>
+　　フィルタリングするだけで済むことを示した。
+<br>
+<br>(関連項目)<br>
+・NeRF(Neural Radiance Fields)<br>
+　INR を Novel View Synthesis (3Dシーンの新しい視点からの画像合成) というタスクに適用したモノ。<br>
+・スペクトルバイアス<br>
+　　INR をそのまま学習させると起こる、「画像の全体的な輪郭（低周波成分）はすぐに学習するのに、<br>
+　　細かいテクスチャやエッジ（高周波成分）の学習が極端に遅い」という現象。<br>
+・NTK<br>
+　　NTKの固有値の偏りこそが、INRにおけるスペクトルバイアスの正体
+　
 </li>
 
 <br>
