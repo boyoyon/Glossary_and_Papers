@@ -57,10 +57,11 @@
 
 <h2>更新項目・ピン留め</h2>
 
-・<a href="#INR">INR: Implicit Neural Representation (暗黙的ニューラル表現)</a>
-<br><br>
+・<a href="#PlatonicRepresentationHypothesis">Platonic Representation Hypothesis（プラトン的表現仮説）</a> ･･･ 論文追加<br>
+・<a href="#Neuralese">Neuralese (ニューラリーズ)</a><br>
+<br>
 ---<br>
-・<a href="#SchrodingerBridge">Schr&ouml;dinger Bridge (シュレーディンガー・ブリッジ)</a>
+・<a href="#INR">INR: Implicit Neural Representation (暗黙的ニューラル表現)</a>
 <br><br>
 
 <p>
@@ -275,6 +276,18 @@ Jerk (加速度の変化率)を最小にするモデル (Minimum-Jerkモデル)�
 ●『 Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware』 (2023)<br>
 <br>(関連項目)<br>
 ・<a href="#AGP">AGP: Agent-as-Policy</a>
+</li>
+
+<br>
+<li id="ActivationSterring">
+<strong>Activation Sterring (活性化ステアリング)</strong><br>
+LLM（大規模言語モデル）の再学習やプロンプトの書き換えを行わず、推論時にモデル内部の活性化ベクトルへ特定の「方向ベクトル」を加算・減算して出力の傾向を制御する技術。
+<br><br>
+●『Steering Language Models With Activation Engineering』 (2023)<br>
+　「Activation Engineering（活性化エンジニアリング）」や、中間層の活性化差分ベクトルを推論時に加算して出力を操る（Steeringする）基本手法 ActAdd（Activation Addition） が打ち出され、現在の「Activation Steering」という呼び名の直接の起源となっている。<br>
+<br>(関連項目)<br>
+・<a href="#IntrospectiveAwareness">Introspective Awareness</a> (内省的認識/内省的意識)<br>
+　LLMは、ステアリングベクトルが残差ストリームに注入されたことを検知する「内省的認識」とよばれる現象が報告されている。
 </li>
 
 <br>
@@ -4005,8 +4018,9 @@ AIが生成するアウトプットが爆発的に増える中で、「<strong>�
 <br>
 ●『Mechanisms of Introspective Awareness』(2026)<br>
 　最近の研究では、LLMがステアリングベクトルが残差ストリームに注入されたことを検知し、注入された概念を識別できることが示されています。これは「内省的認識」と呼ばれる現象です。<br>
-・Steering vectors（ステアリングベクトル）とは、AI（特に大規模言語モデル）の挙動を追加学習（ファインチューニング）なしで直接制御するための数学的な手法、およびそのベクトルのこと。
-
+・Steering vectors（ステアリングベクトル）とは、AI（特に大規模言語モデル）の挙動を追加学習（ファインチューニング）なしで直接制御するための数学的な手法、およびそのベクトルのこと。<br>
+<br>(関連項目)<br>
+・<a href="#ActivationSterring">Activation Sterring (活性化ステアリング)</a>
 <li>
 
 <br>
@@ -4785,7 +4799,8 @@ ResNetなどのネットワークで使われる<strong><span style="color:magen
 ・<a href="#CompositionalGeneralization">Compositional Generalization</a> (組み合わせ的一般化, 構成的汎化)<br>
 ・<a href="#CompositionalityGap">Compositionality Gap</a> (構成性ギャップ)<br>
 ・サピア＝ウォーフの仮説: 話者が使用する特定の公的言語 (日本語、英語など) が、その人の思考や世界観を決定または強く影響する。<br>
-・<a href="#LatentReasoning">Latent Reasoning</a>（潜在的推論）
+・<a href="#LatentReasoning">Latent Reasoning</a>（潜在的推論）<br>
+・<a href="#Neuralese">Neuralese</a> (ニューラリーズ)
 </li>
 
 <br>
@@ -5419,6 +5434,24 @@ JEPAのような手法が異なるモダリティに対して別々のエンコ�
 & \lim\limits_{Δt→0}\frac{h(t+Δt)-h(t)}{Δt} = \dot{h}(t)= f 
 \end{align}
 \]
+</li>
+
+<br>
+
+<li id="Neuralese">
+<strong>Neuralese (ニューラリーズ)</strong><br>
+AI同士の通信やAIモデルの内部推論で使われる、人間の言語を介さない数値ベクトル（潜在表現）による情報表現。
+<br><br>
+(蛇足)<br>
+・Japan → Japanese：日本で使われる使うことば<br>
+・Mental → Mentalese：Mental が使われることば<br>
+・Neuron → Neuralese：Neuron で使われることば<br>
+<br>
+●『Translating Neuralese』 (2017)<br>
+　複数のAIエージェントが協調タスクを解く過程で自律的に獲得した「実数値ベクトルの通信メッセージ」を、対訳データなしで人間の自然言語へと翻訳・解釈する手法を提案した。<br>
+<br>(関連項目)<br>
+・<a href="#LoTH">LoTH: Language of Thought hypothesis</a> (思考の言語仮説)<br>
+　人間の思考は言語のような構造を持っており、その思考は「メンタリーズ (mentalese)」と呼ばれる生得的な内的な言語によって行われる、という仮説。
 </li>
 
 <br>
@@ -6143,7 +6176,11 @@ PINNsは後に解析的微分ではなくバックプロパゲーションを用
 ●『<a href="https://arxiv.org/html/2611.05097v1">The Platonic Brain: Representational Convergence in EEG Foundation Models</a>』 (2026)<br>
 　「表現の収束（Representational Convergence）」が、人間の脳波（EEG）を扱うAI基盤モデルでも同様に発生していることを証明した。<br>
 　<strong><span style="color:magenta;">「AIモデルの進化の先には、人間の脳の知覚表現とも地続きになるような、宇宙共通の『世界の表現構造（プラトン的表現）』が存在するのではないか」</span></strong>という壮大な仮説に対し、EEG基盤モデルという具体的なアプローチから強力なエビデンスを提示した。<br>
-　
+<br>
+●『<a href="https://arxiv.org/html/2612.33762v1">Plato's Key: The Shared Geometry of Language Models</a>』 (2026)<br>
+　「構造が似ている」から「実際に機能する」へ<br>
+　シンプルな線形写像（Plato's Key）だけで、異なるファミリー・規模のモデル間で隠れ状態を移植し、推論結果を書き換えられる（例：「ドイツの首都」の内部状態を「フランス」に差し替えて「パリ」と出力させる）ことを示した。<br>
+　AIモード解説は<a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261221_platos_key.html">こちら</a><br>
 <br>(関連項目)<br>
 ・<a href="#UniversalWeightSubspaceHypothesis">The Universal Weight Subspace Hypothesis</a> (普遍重み部分空間仮説)<br>
 
